@@ -1,20 +1,22 @@
 class Solution {
 public:
-    int minEatingSpeed(vector<int>& nums, int h) {
+    int minEatingSpeed(vector<int>& piles, int h) {
         int low = 1;
-        int high = *max_element(nums.begin(), nums.end());
-        while (low <= high) {
+        int high = *max_element(piles.begin(), piles.end());
+        while(low <= high) {
             int mid = low + (high - low) / 2;
             long long ans = 0;
-            for(int num : nums) {
-                ans += (num + mid - 1LL) / mid;
-
+            for(int i = 0; i < piles.size(); i++) {
+                ans += (piles[i] + mid - 1) / mid;
             }
-            if (ans <= h) {
+            if(ans <= h) {
                 high = mid - 1;
-            } else {
+            }
+            else {
                 low = mid + 1;
             }
-        } return low;
+            
+        }
+        return low;
     }
 };
