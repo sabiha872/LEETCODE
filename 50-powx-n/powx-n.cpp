@@ -1,30 +1,33 @@
 class Solution {
 public:
+
+    long double solve(long double x, long long n) {
+
+        if(n == 0) {
+            return 1.0L;
+        }
+
+        long double half = solve(x, n / 2);
+
+        if(n % 2 == 0) {
+            return half * half;
+        }
+        else {
+            return half * half * x;
+        }
+    }
+
     double myPow(double x, int n) {
 
-        if(n == 0) return 1.0;
-
-        long long binform = n;
+        long long num = n;
 
         long double base = x;
 
-        if(binform < 0) {
+        if(num < 0) {
             base = 1.0L / base;
-            binform = -binform;
+            num = -num;
         }
 
-        long double ans = 1.0L;
-
-        while(binform > 0) {
-
-            if(binform % 2 == 1) {
-                ans *= base;
-            }
-
-            base *= base;
-            binform /= 2;
-        }
-
-        return (double)ans;
+        return (double)solve(base, num);
     }
 };
